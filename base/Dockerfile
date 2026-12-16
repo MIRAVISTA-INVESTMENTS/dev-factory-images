@@ -1,7 +1,7 @@
-FROM ubuntu:26.04
+FROM debian:trixie-slim
 
 LABEL org.opencontainers.image.source="https://github.com/MIRAVISTA-INVESTMENTS/dev-factory-images"
-LABEL org.opencontainers.image.description="Software Factory build image: Ubuntu, system libraries and mise"
+LABEL org.opencontainers.image.description="Software Factory build image: Debian Trixie, system libraries and mise"
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \

@@ -4,7 +4,7 @@ The build images of the Software Factory and the list of tool versions to prewar
 
 | Folder | Image | What is in it |
 | --- | --- | --- |
-| [base/](base/Dockerfile) | `ghcr.io/miravista-investments/dev-factory-base` | Ubuntu, system libraries and mise |
+| [base/](base/Dockerfile) | `ghcr.io/miravista-investments/dev-factory-base` | Debian Trixie, system libraries and mise |
 
 Tools such as Rust and Go are not part of the image: mise installs them into `/tools`, a folder mounted from the machine, at the versions given in the project repository.
 
