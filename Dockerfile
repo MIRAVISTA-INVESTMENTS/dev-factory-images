@@ -1,0 +1,24 @@
+FROM ubuntu:26.04
+
+LABEL org.opencontainers.image.source="https://github.com/MIRAVISTA-INVESTMENTS/dev-factory-images"
+LABEL org.opencontainers.image.description="Software Factory build image: Ubuntu, system libraries and mise"
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      build-essential cmake pkg-config curl ca-certificates git \
+ && rm -rf /var/lib/apt/lists/*
+
+# Downloaded to a file first: in a pipe a failed download would go unnoticed.
+RUN curl -fsSL https://mise.run -o /tmp/mise-install.sh \
+ && MISE_INSTALL_PATH=/usr/local/bin/mise sh /tmp/mise-install.sh \
+ && rm /tmp/mise-install.sh
+
+# Tools live in /tools, a folder mounted from the machine.
+ENV MISE_DATA_DIR=/tools/mise \
+    RUSTUP_HOME=/tools/rustup \
+    CARGO_HOME=/tools/cargo
+
+# Read the Rust version from rust-toolchain.toml.
+RUN mise settings add idiomatic_version_file_enable_tools rust
+
+WORKDIR /work
