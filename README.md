@@ -8,7 +8,7 @@ The build images of the Software Factory and the list of tool versions to prewar
 
 Tools such as Rust and Go are not part of the image: mise installs them into `/tools`, a folder mounted from the machine, at the versions given in the project repository.
 
-This repository is public, so that the setup script can read `warm-tools.txt` without keys. It must contain no secrets and no project code.
+The setup script of the Claude cloud environment builds the image from the `Dockerfile` at a version tag; the package published to GHCR is private. This repository is public, so that the script can read the `Dockerfile` and `warm-tools.txt` without keys. It must contain no secrets and no project code.
 
 ## Publish a new version
 
