@@ -39,3 +39,5 @@ Change `MISE_VERSION` in [base/Dockerfile](base/Dockerfile) and publish a new ve
 docker build -t dev-factory-base:test base
 docker run --rm -v "$(mktemp -d)":/tools dev-factory-base:test mise install $(cat warm-tools.txt)
 ```
+
+Behind a proxy that re-signs HTTPS, as in the Claude cloud, give the build its CA bundle with `--secret id=ca,src=<file>`. The bundle is used only while mise is installed and is not kept in the image.

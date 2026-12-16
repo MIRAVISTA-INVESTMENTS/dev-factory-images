@@ -12,7 +12,11 @@ RUN apt-get update \
 ARG MISE_VERSION=v2026.12.7
 
 # Downloaded to a file first: in a pipe a failed download would go unnoticed.
-RUN curl -fsSL https://mise.run -o /tmp/mise-install.sh \
+# Behind a proxy that re-signs HTTPS, pass its CA bundle: --secret id=ca,src=<file>.
+# The bundle is not kept in the image.
+RUN --mount=type=secret,id=ca \
+    if [ -s /run/secrets/ca ]; then export SSL_CERT_FILE=/run/secrets/ca CURL_CA_BUNDLE=/run/secrets/ca; fi \
+ && curl -fsSL https://mise.run -o /tmp/mise-install.sh \
  && MISE_VERSION="$MISE_VERSION" MISE_INSTALL_PATH=/usr/local/bin/mise sh /tmp/mise-install.sh \
  && rm /tmp/mise-install.sh
 
