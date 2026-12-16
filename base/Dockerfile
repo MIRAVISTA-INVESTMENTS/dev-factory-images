@@ -20,10 +20,12 @@ RUN --mount=type=secret,id=ca \
  && MISE_VERSION="$MISE_VERSION" MISE_INSTALL_PATH=/usr/local/bin/mise sh /tmp/mise-install.sh \
  && rm /tmp/mise-install.sh
 
-# Tools live in /tools, a folder mounted from the machine.
+# Tools and the Cargo and Go caches live in /tools, a folder mounted from the machine.
 ENV MISE_DATA_DIR=/tools/mise \
     RUSTUP_HOME=/tools/rustup \
-    CARGO_HOME=/tools/cargo
+    CARGO_HOME=/tools/cargo \
+    GOPATH=/tools/go \
+    GOCACHE=/tools/go/cache
 
 # Read the Rust version from rust-toolchain.toml.
 RUN mise settings add idiomatic_version_file_enable_tools rust
