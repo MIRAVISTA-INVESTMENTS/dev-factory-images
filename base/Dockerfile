@@ -8,9 +8,12 @@ RUN apt-get update \
       build-essential cmake pkg-config curl ca-certificates git \
  && rm -rf /var/lib/apt/lists/*
 
+# mise release, at least two days old. The installer verifies its checksum.
+ARG MISE_VERSION=v2026.12.7
+
 # Downloaded to a file first: in a pipe a failed download would go unnoticed.
 RUN curl -fsSL https://mise.run -o /tmp/mise-install.sh \
- && MISE_INSTALL_PATH=/usr/local/bin/mise sh /tmp/mise-install.sh \
+ && MISE_VERSION="$MISE_VERSION" MISE_INSTALL_PATH=/usr/local/bin/mise sh /tmp/mise-install.sh \
  && rm /tmp/mise-install.sh
 
 # Tools live in /tools, a folder mounted from the machine.

@@ -29,6 +29,10 @@ Create a folder with a `Dockerfile` in it, add the folder name to `matrix.image`
 
 Edit `warm-tools.txt`: one line, `tool@version` separated by spaces. No new image is needed. Everyone gets the update when their environment snapshot expires, within about two days.
 
+## Update mise
+
+Change `MISE_VERSION` in [base/Dockerfile](base/Dockerfile) and publish a new version. Take a [release](https://github.com/jdx/mise/releases) that is at least two days old.
+
 ## Check locally
 
 ```bash
